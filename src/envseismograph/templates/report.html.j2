@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EnvSeismograph Report</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f7f8fa;
+        color: #17202a;
+      }
+      body { margin: 0; }
+      main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0; }
+      .summary { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px; margin: 24px 0; }
+      .metric { border: 1px solid #d8dee8; border-radius: 8px; padding: 14px; background: #ffffff; }
+      .metric b { display: block; font-size: 28px; }
+      .quake { display: grid; gap: 10px; margin-top: 20px; }
+      .finding { display: grid; grid-template-columns: 96px 150px 1fr; gap: 12px; align-items: start; border-left: 8px solid #64748b; background: #ffffff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgb(15 23 42 / 8%); }
+      .critical { border-color: #b91c1c; }
+      .high { border-color: #ea580c; }
+      .medium { border-color: #ca8a04; }
+      .low { border-color: #2563eb; }
+      code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; color: #334155; }
+      .badge { text-transform: uppercase; font-size: 12px; font-weight: 700; }
+      @media (max-width: 760px) {
+        .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .finding { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>EnvSeismograph Report</h1>
+      <p>{{ report.summary.environments | join(" vs ") }} · {{ report.summary.total_findings }} findings</p>
+      <section class="summary" aria-label="Summary">
+        <div class="metric"><span>Total</span><b>{{ report.summary.total_findings }}</b></div>
+        {% for severity in severities %}
+        <div class="metric"><span>{{ severity.value }}</span><b>{{ report.summary.by_severity[severity] }}</b></div>
+        {% endfor %}
+      </section>
+      <section class="quake" aria-label="Drift findings">
+        {% for finding in report.findings %}
+        <article class="finding {{ finding.severity.value }}">
+          <div class="badge">{{ finding.severity.value }}</div>
+          <div><strong>{{ finding.category }}</strong><br><code>{{ finding.subject }}</code></div>
+          <div>
+            <div>{{ finding.explanation }}</div>
+            <pre>{{ finding.evidence }}</pre>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+  </body>
+</html>
+

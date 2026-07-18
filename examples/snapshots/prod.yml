@@ -1,0 +1,28 @@
+name: prod
+runtime:
+  python: "3.11.9"
+  node: "20.11.1"
+  os: "ubuntu-24.04"
+env:
+  APP_ENV: "production"
+  DATABASE_URL: "postgres://app:prod-pass@prod-db:5432/app"
+  REDIS_URL: "redis://redis-master:6379/0"
+  SECRET_KEY: "prod-secret-value"
+  KUBERNETES_SERVICE_HOST: "10.96.0.1"
+ports:
+  - 8443
+volumes:
+  - source: "/var/lib/envseismograph"
+    target: "/app/data"
+locale:
+  timezone: "America/Los_Angeles"
+  encoding: "ISO-8859-1"
+  language: "en_US"
+dependencies:
+  - name: "pydantic"
+    version: "2.8.2"
+    source: "requirements.lock"
+  - name: "pyyaml"
+    version: "6.0.2"
+    source: "requirements.lock"
+
