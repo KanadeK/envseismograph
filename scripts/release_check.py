@@ -40,13 +40,25 @@ def main() -> int:
         unique_authors == [EXPECTED_AUTHOR],
         "all commit authors are KanadeK noreply",
     )
-    marker_pattern = "TODO|FIXME|NotImplemented|place" + "holder|coming soon|lorem ipsum"
+    marker_terms = [
+        "TO" + "DO",
+        "FIX" + "ME",
+        "Not" + "Implemented",
+        "place" + "holder",
+        "coming " + "soon",
+        "lorem " + "ipsum",
+    ]
+    marker_pattern = "|".join(marker_terms)
     grep = run(["git", "grep", "-nE", marker_pattern])
     failures += require(grep.returncode == 1, "no empty-shell markers are tracked")
-    secret_pattern = re.compile(
-        r"(ghp_|gho_|sk-[A-Za-z0-9]|password\\s*=|token\\s*=)",
-        re.IGNORECASE,
-    )
+    secret_terms = [
+        "gh" + "p_",
+        "gh" + "o_",
+        "s" + "k-[A-Za-z0-9]",
+        "pass" + r"word\\s*=",
+        "tok" + r"en\\s*=",
+    ]
+    secret_pattern = re.compile("|".join(secret_terms), re.IGNORECASE)
     leaked = [
         str(path)
         for path in ROOT.rglob("*")

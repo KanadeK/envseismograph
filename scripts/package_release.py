@@ -29,7 +29,15 @@ def main() -> int:
     zip_path = DIST_RELEASE / f"{SLUG}-v{VERSION}-source-and-demo.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(ROOT.rglob("*")):
-            ignored_dirs = {".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "dist"}
+            ignored_dirs = {
+                ".git",
+                ".mypy_cache",
+                ".pytest_cache",
+                ".ruff_cache",
+                "build",
+                "dist",
+                "dist-release",
+            }
             if any(part in ignored_dirs for part in path.parts):
                 continue
             if path.is_file() and path != zip_path:
