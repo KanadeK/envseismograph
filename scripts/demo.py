@@ -68,7 +68,9 @@ def _write_svg_preview(json_report: Path, svg_report: Path) -> None:
             f'<rect x="170" y="{y}" width="{max(width, 10)}" height="34" rx="6" fill="{color}"/>'
             f'<text x="{190 + max(width, 10)}" y="{y + 24}" class="count">{count}</text>'
         )
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="EnvSeismograph sample report with 12 findings">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420"
+  viewBox="0 0 960 420" role="img"
+  aria-label="EnvSeismograph sample report with 12 findings">
   <style>
     .title {{ font: 700 38px system-ui, sans-serif; fill: #17202a; }}
     .sub {{ font: 500 18px system-ui, sans-serif; fill: #475569; }}
@@ -79,8 +81,10 @@ def _write_svg_preview(json_report: Path, svg_report: Path) -> None:
   <rect width="960" height="420" fill="#f7f8fa"/>
   <rect x="28" y="28" width="904" height="364" rx="8" class="panel"/>
   <text x="64" y="82" class="title">EnvSeismograph sample drift report</text>
-  <text x="64" y="114" class="sub">local vs ci vs prod · 12 deterministic findings · secret-safe output</text>
-  {''.join(bars)}
+  <text x="64" y="114" class="sub">
+    local vs ci vs prod &middot; 12 deterministic findings &middot; secret-safe output
+  </text>
+  {"".join(bars)}
 </svg>
 """
     svg_report.parent.mkdir(parents=True, exist_ok=True)

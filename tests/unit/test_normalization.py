@@ -30,4 +30,3 @@ def test_snapshot_normalizes_ports_dependencies_and_runtime_names() -> None:
     assert snapshot.ports == [8000]
     assert snapshot.dependencies[0].name == "pyyaml"
     assert snapshot.source == "fixture.yml"
-

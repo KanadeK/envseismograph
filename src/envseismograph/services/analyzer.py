@@ -10,4 +10,3 @@ from envseismograph.domain.rules import compare_snapshots
 def analyze_snapshot_paths(paths: list[Path], gate: Severity | None = None) -> ComparisonReport:
     snapshots = load_snapshots(paths)
     return compare_snapshots(snapshots, gate=gate)
-

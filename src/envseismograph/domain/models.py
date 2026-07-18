@@ -86,4 +86,3 @@ class ComparisonReport(BaseModel):
     snapshots: list[EnvironmentSnapshot]
     findings: list[DriftFinding]
     summary: ComparisonSummary
-

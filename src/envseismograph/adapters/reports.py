@@ -23,4 +23,3 @@ def render_html_report(report: ComparisonReport) -> str:
 def write_html_report(report: ComparisonReport, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render_html_report(report), encoding="utf-8")
-

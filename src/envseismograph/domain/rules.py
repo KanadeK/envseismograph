@@ -32,17 +32,14 @@ def compare_snapshots(
     findings.extend(_volume_findings(snapshots))
     findings.extend(_locale_findings(snapshots))
     findings.extend(_dependency_findings(snapshots))
-    findings.sort(
-        key=lambda item: (-SEVERITY_ORDER[item.severity], item.category, item.subject)
-    )
+    findings.sort(key=lambda item: (-SEVERITY_ORDER[item.severity], item.category, item.subject))
     by_severity = {severity: 0 for severity in Severity}
     for finding in findings:
         by_severity[finding.severity] += 1
     gate_failed = False
     if gate is not None:
         gate_failed = any(
-            SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[gate]
-            for finding in findings
+            SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[gate] for finding in findings
         )
     return ComparisonReport(
         snapshots=snapshots,
@@ -188,8 +185,7 @@ def _locale_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFind
                 category="locale",
                 subject=field,
                 explanation=(
-                    f"Locale {field} differs; parsing, timestamps, or text handling "
-                    "may change."
+                    f"Locale {field} differs; parsing, timestamps, or text handling may change."
                 ),
                 evidence=values,
             )
@@ -237,9 +233,7 @@ def _display_value(value: EnvValue | None) -> str | None:
 
 def _version_severity(versions: list[str]) -> Severity:
     parsed = [_parse_version(version) for version in versions]
-    runtime_families = {
-        (major, minor) for major, minor, _patch in parsed if major is not None
-    }
+    runtime_families = {(major, minor) for major, minor, _patch in parsed if major is not None}
     if len(runtime_families) > 1:
         return Severity.CRITICAL
     runtime_majors = {major for major, _minor, _patch in parsed if major is not None}

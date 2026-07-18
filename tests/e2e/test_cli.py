@@ -60,4 +60,3 @@ def test_cli_gate_returns_nonzero_for_high_drift() -> None:
 
     assert result.returncode == 2
     assert "drift findings" in result.stdout
-

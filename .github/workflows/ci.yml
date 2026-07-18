@@ -25,6 +25,7 @@ jobs:
           cache: pip
       - run: python -m pip install -e ".[dev]"
       - run: python -m ruff check .
+      - run: python -m ruff format --check .
       - run: python -m mypy src
       - run: python -m pytest -q --cov=src --cov-report=term-missing --cov-fail-under=80
       - run: python -m build
@@ -33,4 +34,3 @@ jobs:
         with:
           name: demo-reports-${{ matrix.os }}
           path: docs/demo-report.*
-

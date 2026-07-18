@@ -5,6 +5,7 @@ import sys
 
 COMMANDS = [
     [sys.executable, "-m", "ruff", "check", "."],
+    [sys.executable, "-m", "ruff", "format", "--check", "."],
     [sys.executable, "-m", "mypy", "src"],
     [
         sys.executable,
@@ -30,4 +31,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

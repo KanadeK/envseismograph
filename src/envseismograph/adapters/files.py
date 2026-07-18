@@ -25,9 +25,7 @@ def load_snapshot(path: Path) -> EnvironmentSnapshot:
         raise SnapshotLoadError(msg) from exc
     try:
         payload = (
-            json.loads(raw_text)
-            if path.suffix.lower() == ".json"
-            else yaml.safe_load(raw_text)
+            json.loads(raw_text) if path.suffix.lower() == ".json" else yaml.safe_load(raw_text)
         )
     except (json.JSONDecodeError, yaml.YAMLError) as exc:
         msg = f"Cannot parse snapshot file {path}: {exc}"
