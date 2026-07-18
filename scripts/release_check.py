@@ -8,6 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.1.0"
 EXPECTED_AUTHOR = "KanadeK <121669563+KanadeK@users.noreply.github.com>"
+IGNORED_SCAN_PARTS = {
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "build",
+    "dist",
+}
 
 
 def run(command: list[str]) -> subprocess.CompletedProcess[str]:
@@ -63,7 +71,7 @@ def main() -> int:
         str(path)
         for path in ROOT.rglob("*")
         if path.is_file()
-        and ".git" not in path.parts
+        and not IGNORED_SCAN_PARTS.intersection(path.parts)
         and secret_pattern.search(path.read_text(encoding="utf-8", errors="ignore"))
     ]
     failures += require(not leaked, "no obvious secrets are present")

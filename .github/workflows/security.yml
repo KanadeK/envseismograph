@@ -22,6 +22,7 @@ jobs:
       - name: Scan tracked files for obvious secrets
         shell: bash
         run: |
-          if git grep -nE 'ghp_|gho_|sk-[A-Za-z0-9]|password[[:space:]]*=|token[[:space:]]*=' -- ':!examples/snapshots/*' ':!.github/workflows/security.yml'; then
+          pattern='gh''p_|gh''o_|s''k-[A-Za-z0-9]|pass''word[[:space:]]*=|tok''en[[:space:]]*='
+          if git grep -nE "$pattern" -- ':!examples/snapshots/*'; then
             exit 1
           fi
