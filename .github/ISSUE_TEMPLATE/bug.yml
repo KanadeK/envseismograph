@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible EnvSeismograph defect.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: current
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+    validations:
+      required: true
+
