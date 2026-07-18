@@ -34,6 +34,8 @@ jobs:
           cp docs/demo-report.json site/demo-report.json
           cp docs/assets/demo-seismograph.svg site/assets/demo-seismograph.svg
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
