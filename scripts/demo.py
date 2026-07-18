@@ -4,7 +4,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "docs" / "demo-report.html"
 JSON_REPORT = ROOT / "docs" / "demo-report.json"

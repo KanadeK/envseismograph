@@ -24,7 +24,11 @@ def load_snapshot(path: Path) -> EnvironmentSnapshot:
         msg = f"Cannot read snapshot file {path}: {exc}"
         raise SnapshotLoadError(msg) from exc
     try:
-        payload = json.loads(raw_text) if path.suffix.lower() == ".json" else yaml.safe_load(raw_text)
+        payload = (
+            json.loads(raw_text)
+            if path.suffix.lower() == ".json"
+            else yaml.safe_load(raw_text)
+        )
     except (json.JSONDecodeError, yaml.YAMLError) as exc:
         msg = f"Cannot parse snapshot file {path}: {exc}"
         raise SnapshotLoadError(msg) from exc
@@ -53,9 +57,9 @@ def json_report(report: ComparisonReport) -> str:
 
 def save_baseline(snapshot: EnvironmentSnapshot, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(snapshot.model_dump(mode="json"), indent=2, sort_keys=True), encoding="utf-8")
+    payload = json.dumps(snapshot.model_dump(mode="json"), indent=2, sort_keys=True)
+    path.write_text(payload, encoding="utf-8")
 
 
 def report_payload(report: ComparisonReport) -> dict[str, Any]:
     return report.model_dump(mode="json")
-

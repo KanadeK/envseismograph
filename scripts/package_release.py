@@ -7,7 +7,6 @@ import sys
 import zipfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 DIST_RELEASE = ROOT / "dist-release"
 VERSION = "0.1.0"
@@ -30,7 +29,8 @@ def main() -> int:
     zip_path = DIST_RELEASE / f"{SLUG}-v{VERSION}-source-and-demo.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(ROOT.rglob("*")):
-            if any(part in {".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "dist"} for part in path.parts):
+            ignored_dirs = {".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "dist"}
+            if any(part in ignored_dirs for part in path.parts):
                 continue
             if path.is_file() and path != zip_path:
                 archive.write(path, path.relative_to(ROOT))
@@ -44,4 +44,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

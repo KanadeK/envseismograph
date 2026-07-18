@@ -7,7 +7,6 @@ import pytest
 from envseismograph.adapters.files import SnapshotLoadError, json_report, load_snapshots
 from envseismograph.domain.rules import compare_snapshots
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -34,4 +33,3 @@ def test_examples_have_exactly_twelve_masked_findings() -> None:
 def test_missing_snapshot_raises_actionable_error() -> None:
     with pytest.raises(SnapshotLoadError, match="does not exist"):
         load_snapshots([ROOT / "examples" / "snapshots" / "missing.yml"])
-

@@ -29,14 +29,13 @@ def test_runtime_minor_version_drift_is_critical() -> None:
 def test_gate_fails_at_configured_severity() -> None:
     report = compare_snapshots(
         [
-            normalize_snapshot({"name": "local", "env": {"SECRET_KEY": "a"}}),
-            normalize_snapshot({"name": "prod", "env": {"SECRET_KEY": "b"}}),
+            normalize_snapshot({"name": "local", "env": {"SECRET_KEY": "local-sensitive"}}),
+            normalize_snapshot({"name": "prod", "env": {"SECRET_KEY": "prod-sensitive"}}),
         ],
         gate=Severity.HIGH,
     )
 
     assert report.summary.gate_failed is True
     assert report.summary.total_findings == 1
-    assert "a" not in report.model_dump_json()
-    assert "b" not in report.model_dump_json()
-
+    assert "local-sensitive" not in report.model_dump_json()
+    assert "prod-sensitive" not in report.model_dump_json()

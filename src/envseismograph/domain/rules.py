@@ -5,12 +5,13 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable
 
 from envseismograph.domain.models import (
+    SEVERITY_ORDER,
     ComparisonReport,
     ComparisonSummary,
     Dependency,
     DriftFinding,
     EnvironmentSnapshot,
-    SEVERITY_ORDER,
+    EnvValue,
     Severity,
     VolumeMount,
 )
@@ -31,13 +32,18 @@ def compare_snapshots(
     findings.extend(_volume_findings(snapshots))
     findings.extend(_locale_findings(snapshots))
     findings.extend(_dependency_findings(snapshots))
-    findings.sort(key=lambda item: (-SEVERITY_ORDER[item.severity], item.category, item.subject))
+    findings.sort(
+        key=lambda item: (-SEVERITY_ORDER[item.severity], item.category, item.subject)
+    )
     by_severity = {severity: 0 for severity in Severity}
     for finding in findings:
         by_severity[finding.severity] += 1
     gate_failed = False
     if gate is not None:
-        gate_failed = any(SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[gate] for finding in findings)
+        gate_failed = any(
+            SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[gate]
+            for finding in findings
+        )
     return ComparisonReport(
         snapshots=snapshots,
         findings=findings,
@@ -63,7 +69,10 @@ def _runtime_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFin
             severity=severity,
             category="runtime",
             subject=runtime,
-            explanation=f"{runtime} runtime versions differ; this can change dependency resolution or ABI behavior.",
+            explanation=(
+                f"{runtime} runtime versions differ; this can change dependency "
+                "resolution or ABI behavior."
+            ),
             evidence=values,
         )
 
@@ -79,9 +88,15 @@ def _environment_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[Drif
                 severity=Severity.HIGH,
                 category="environment",
                 subject=key,
-                explanation=f"{key} is missing in {', '.join(missing)}; startup or integration checks may fail.",
+                explanation=(
+                    f"{key} is missing in {', '.join(missing)}; startup or "
+                    "integration checks may fail."
+                ),
                 evidence={
-                    name: {"present": value is not None, "sensitive": value.sensitive if value else None}
+                    name: {
+                        "present": value is not None,
+                        "sensitive": value.sensitive if value else None,
+                    }
                     for name, value in entries.items()
                 },
             )
@@ -106,7 +121,7 @@ def _environment_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[Drif
                 evidence={
                     name: {
                         "present": True,
-                        "display": "<redacted>" if value and value.sensitive else value.display if value else None,
+                        "display": _display_value(value),
                         "hash": value.hash if value and value.sensitive else None,
                     }
                     for name, value in entries.items()
@@ -122,7 +137,10 @@ def _port_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFindin
             severity=Severity.HIGH,
             category="network",
             subject="ports",
-            explanation="Published ports differ; health checks, firewalls, or service discovery may target the wrong port.",
+            explanation=(
+                "Published ports differ; health checks, firewalls, or service "
+                "discovery may target the wrong port."
+            ),
             evidence=port_sets,
         )
 
@@ -144,7 +162,10 @@ def _volume_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFind
                 severity=Severity.HIGH if missing else Severity.MEDIUM,
                 category="filesystem",
                 subject=target,
-                explanation=f"Volume target {target} is mounted differently; path drift can hide data or permissions issues.",
+                explanation=(
+                    f"Volume target {target} is mounted differently; path drift can "
+                    "hide data or permissions issues."
+                ),
                 evidence={
                     name: {"source": mount.source, "target": mount.target} if mount else None
                     for name, mount in mounts.items()
@@ -166,15 +187,23 @@ def _locale_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFind
                 severity=severity,
                 category="locale",
                 subject=field,
-                explanation=f"Locale {field} differs; parsing, timestamps, or text handling may change.",
+                explanation=(
+                    f"Locale {field} differs; parsing, timestamps, or text handling "
+                    "may change."
+                ),
                 evidence=values,
             )
 
 
 def _dependency_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[DriftFinding]:
-    names = sorted({dependency.name for snapshot in snapshots for dependency in snapshot.dependencies})
+    names = sorted(
+        {dependency.name for snapshot in snapshots for dependency in snapshot.dependencies}
+    )
     for name in names:
-        versions = {snapshot.name: _dependency_version(snapshot.dependencies, name) for snapshot in snapshots}
+        versions = {
+            snapshot.name: _dependency_version(snapshot.dependencies, name)
+            for snapshot in snapshots
+        }
         present_versions = [value for value in versions.values() if value is not None]
         if len(set(present_versions)) <= 1 and len(present_versions) == len(snapshots):
             continue
@@ -183,7 +212,10 @@ def _dependency_findings(snapshots: list[EnvironmentSnapshot]) -> Iterable[Drift
             severity=_version_severity(present_versions),
             category="dependency",
             subject=name,
-            explanation=f"Dependency {name} differs across lock files; builds may resolve incompatible code.",
+            explanation=(
+                f"Dependency {name} differs across lock files; builds may resolve "
+                "incompatible code."
+            ),
             evidence=versions,
         )
 
@@ -195,11 +227,23 @@ def _dependency_version(dependencies: list[Dependency], name: str) -> str | None
     return None
 
 
+def _display_value(value: EnvValue | None) -> str | None:
+    if value is None:
+        return None
+    if value.sensitive:
+        return "<redacted>"
+    return value.display
+
+
 def _version_severity(versions: list[str]) -> Severity:
     parsed = [_parse_version(version) for version in versions]
-    if len({(major, minor) for major, minor, _patch in parsed if major is not None}) > 1:
+    runtime_families = {
+        (major, minor) for major, minor, _patch in parsed if major is not None
+    }
+    if len(runtime_families) > 1:
         return Severity.CRITICAL
-    if len({major for major, _minor, _patch in parsed if major is not None}) > 1:
+    runtime_majors = {major for major, _minor, _patch in parsed if major is not None}
+    if len(runtime_majors) > 1:
         return Severity.CRITICAL
     if len(set(versions)) > 1:
         return Severity.MEDIUM
@@ -210,9 +254,13 @@ def _parse_version(value: str) -> tuple[int | None, int | None, int | None]:
     match = re.search(r"(\d+)(?:\.(\d+))?(?:\.(\d+))?", value)
     if not match:
         return None, None, None
-    return tuple(int(part) if part is not None else None for part in match.groups())  # type: ignore[return-value]
+    major, minor, patch = match.groups()
+    return (
+        int(major) if major is not None else None,
+        int(minor) if minor is not None else None,
+        int(patch) if patch is not None else None,
+    )
 
 
 def severity_counts(findings: Iterable[DriftFinding]) -> Counter[Severity]:
     return Counter(finding.severity for finding in findings)
-

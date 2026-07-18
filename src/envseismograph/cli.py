@@ -8,7 +8,12 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from envseismograph.adapters.files import SnapshotLoadError, json_report, save_baseline, write_json_report
+from envseismograph.adapters.files import (
+    SnapshotLoadError,
+    json_report,
+    save_baseline,
+    write_json_report,
+)
 from envseismograph.adapters.reports import render_html_report, write_html_report
 from envseismograph.domain.models import ComparisonReport, Severity
 from envseismograph.services.analyzer import analyze_snapshot_paths
@@ -25,6 +30,12 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 console = Console()
+error_console = Console(stderr=True)
+
+
+@app.callback()
+def main() -> None:
+    """EnvSeismograph command group."""
 
 
 @app.command()
@@ -47,14 +58,17 @@ def compare(
     ] = None,
     save_baseline_path: Annotated[
         Path | None,
-        typer.Option("--save-baseline", help="Save the first normalized snapshot as a baseline JSON file."),
+        typer.Option(
+            "--save-baseline",
+            help="Save the first normalized snapshot as a baseline JSON file.",
+        ),
     ] = None,
 ) -> None:
     """Compare two to four snapshots."""
     try:
         report = analyze_snapshot_paths(snapshot_paths, gate=gate)
     except (SnapshotLoadError, ValueError) as exc:
-        console.print(f"[bold red]error:[/] {exc}", stderr=True)
+        error_console.print(f"[bold red]error:[/] {exc}")
         raise typer.Exit(1) from exc
 
     if save_baseline_path is not None:
@@ -65,7 +79,19 @@ def compare(
         raise typer.Exit(2)
 
 
-def _emit_report(report: ComparisonReport, output_format: OutputFormat, output: Path | None) -> None:
+@app.command()
+def version() -> None:
+    """Print the package version."""
+    from envseismograph import __version__
+
+    console.print(__version__)
+
+
+def _emit_report(
+    report: ComparisonReport,
+    output_format: OutputFormat,
+    output: Path | None,
+) -> None:
     if output_format == OutputFormat.JSON:
         if output:
             write_json_report(report, output)
@@ -105,4 +131,3 @@ def _report_table(report: ComparisonReport) -> Table:
 
 if __name__ == "__main__":
     app()
-

@@ -7,13 +7,12 @@ from typing import Any
 
 from envseismograph.domain.models import (
     Dependency,
-    EnvValue,
     EnvironmentSnapshot,
+    EnvValue,
     LocaleSettings,
     RuntimeVersions,
     VolumeMount,
 )
-
 
 SENSITIVE_KEY_PATTERN = re.compile(
     r"(secret|token|password|passwd|pwd|key|credential|database_url|redis_url|dsn)",
@@ -44,7 +43,10 @@ def normalize_env(raw_env: Mapping[str, Any]) -> dict[str, EnvValue]:
     return dict(sorted(normalized.items()))
 
 
-def normalize_snapshot(payload: Mapping[str, Any], source: str | None = None) -> EnvironmentSnapshot:
+def normalize_snapshot(
+    payload: Mapping[str, Any],
+    source: str | None = None,
+) -> EnvironmentSnapshot:
     runtime_payload = payload.get("runtime", payload.get("runtimes", {}))
     env_payload = payload.get("env", {})
     locale_payload = payload.get("locale", {})
@@ -54,11 +56,16 @@ def normalize_snapshot(payload: Mapping[str, Any], source: str | None = None) ->
 
     return EnvironmentSnapshot(
         name=str(payload["name"]),
-        runtimes=RuntimeVersions(runtimes={str(k).lower(): str(v) for k, v in runtime_payload.items()}),
+        runtimes=RuntimeVersions(
+            runtimes={str(k).lower(): str(v) for k, v in runtime_payload.items()}
+        ),
         env=normalize_env(env_payload),
         ports=sorted({int(port) for port in ports_payload}),
         volumes=sorted(
-            [VolumeMount(source=str(item["source"]), target=str(item["target"])) for item in volumes_payload],
+            [
+                VolumeMount(source=str(item["source"]), target=str(item["target"]))
+                for item in volumes_payload
+            ],
             key=lambda item: item.target,
         ),
         locale=LocaleSettings(**locale_payload),
@@ -68,4 +75,3 @@ def normalize_snapshot(payload: Mapping[str, Any], source: str | None = None) ->
         ),
         source=source,
     )
-

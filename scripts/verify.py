@@ -3,7 +3,6 @@ from __future__ import annotations
 import subprocess
 import sys
 
-
 COMMANDS = [
     [sys.executable, "-m", "ruff", "check", "."],
     [sys.executable, "-m", "mypy", "src"],
