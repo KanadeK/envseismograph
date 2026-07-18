@@ -1,0 +1,452 @@
+{
+  "findings": [
+    {
+      "category": "runtime",
+      "evidence": {
+        "ci": "20.10.0",
+        "local": "20.11.1",
+        "prod": "20.11.1"
+      },
+      "explanation": "node runtime versions differ; this can change dependency resolution or ABI behavior.",
+      "rule_id": "runtime.version-drift",
+      "severity": "critical",
+      "subject": "node"
+    },
+    {
+      "category": "runtime",
+      "evidence": {
+        "ci": "3.12.5",
+        "local": "3.12.5",
+        "prod": "3.11.9"
+      },
+      "explanation": "python runtime versions differ; this can change dependency resolution or ABI behavior.",
+      "rule_id": "runtime.version-drift",
+      "severity": "critical",
+      "subject": "python"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "display": "<redacted>",
+          "hash": "a0d6b47ccfdb3d69",
+          "present": true
+        },
+        "local": {
+          "display": "<redacted>",
+          "hash": "9788655107800a5b",
+          "present": true
+        },
+        "prod": {
+          "display": "<redacted>",
+          "hash": "83cdcf0249a5bb0b",
+          "present": true
+        }
+      },
+      "explanation": "DATABASE_URL differs across snapshots. Sensitive values are compared by hash only.",
+      "rule_id": "env.secret-hash-drift",
+      "severity": "high",
+      "subject": "DATABASE_URL"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "present": true,
+          "sensitive": false
+        },
+        "local": {
+          "present": true,
+          "sensitive": false
+        },
+        "prod": {
+          "present": false,
+          "sensitive": null
+        }
+      },
+      "explanation": "FEATURE_FLAG_NEW_UI is missing in prod; startup or integration checks may fail.",
+      "rule_id": "env.missing-variable",
+      "severity": "high",
+      "subject": "FEATURE_FLAG_NEW_UI"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "present": false,
+          "sensitive": null
+        },
+        "local": {
+          "present": false,
+          "sensitive": null
+        },
+        "prod": {
+          "present": true,
+          "sensitive": false
+        }
+      },
+      "explanation": "KUBERNETES_SERVICE_HOST is missing in local, ci; startup or integration checks may fail.",
+      "rule_id": "env.missing-variable",
+      "severity": "high",
+      "subject": "KUBERNETES_SERVICE_HOST"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "present": false,
+          "sensitive": null
+        },
+        "local": {
+          "present": true,
+          "sensitive": true
+        },
+        "prod": {
+          "present": true,
+          "sensitive": true
+        }
+      },
+      "explanation": "REDIS_URL is missing in ci; startup or integration checks may fail.",
+      "rule_id": "env.missing-variable",
+      "severity": "high",
+      "subject": "REDIS_URL"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "display": "<redacted>",
+          "hash": "a611a47919fdcf6c",
+          "present": true
+        },
+        "local": {
+          "display": "<redacted>",
+          "hash": "aeefca310f1f9687",
+          "present": true
+        },
+        "prod": {
+          "display": "<redacted>",
+          "hash": "37d605f242fe521a",
+          "present": true
+        }
+      },
+      "explanation": "SECRET_KEY differs across snapshots. Sensitive values are compared by hash only.",
+      "rule_id": "env.secret-hash-drift",
+      "severity": "high",
+      "subject": "SECRET_KEY"
+    },
+    {
+      "category": "filesystem",
+      "evidence": {
+        "ci": null,
+        "local": {
+          "source": "./data",
+          "target": "/app/data"
+        },
+        "prod": {
+          "source": "/var/lib/envseismograph",
+          "target": "/app/data"
+        }
+      },
+      "explanation": "Volume target /app/data is mounted differently; path drift can hide data or permissions issues.",
+      "rule_id": "filesystem.volume-drift",
+      "severity": "high",
+      "subject": "/app/data"
+    },
+    {
+      "category": "locale",
+      "evidence": {
+        "ci": "UTC",
+        "local": "UTC",
+        "prod": "America/Los_Angeles"
+      },
+      "explanation": "Locale timezone differs; parsing, timestamps, or text handling may change.",
+      "rule_id": "locale.timezone-drift",
+      "severity": "high",
+      "subject": "timezone"
+    },
+    {
+      "category": "network",
+      "evidence": {
+        "ci": [
+          8000
+        ],
+        "local": [
+          5432,
+          8000
+        ],
+        "prod": [
+          8443
+        ]
+      },
+      "explanation": "Published ports differ; health checks, firewalls, or service discovery may target the wrong port.",
+      "rule_id": "network.port-drift",
+      "severity": "high",
+      "subject": "ports"
+    },
+    {
+      "category": "environment",
+      "evidence": {
+        "ci": {
+          "display": "test",
+          "hash": null,
+          "present": true
+        },
+        "local": {
+          "display": "development",
+          "hash": null,
+          "present": true
+        },
+        "prod": {
+          "display": "production",
+          "hash": null,
+          "present": true
+        }
+      },
+      "explanation": "APP_ENV has different non-secret values across snapshots.",
+      "rule_id": "env.value-drift",
+      "severity": "medium",
+      "subject": "APP_ENV"
+    },
+    {
+      "category": "locale",
+      "evidence": {
+        "ci": "UTF-8",
+        "local": "UTF-8",
+        "prod": "ISO-8859-1"
+      },
+      "explanation": "Locale encoding differs; parsing, timestamps, or text handling may change.",
+      "rule_id": "locale.encoding-drift",
+      "severity": "medium",
+      "subject": "encoding"
+    }
+  ],
+  "snapshots": [
+    {
+      "dependencies": [
+        {
+          "name": "pydantic",
+          "source": "requirements.lock",
+          "version": "2.8.2"
+        },
+        {
+          "name": "pyyaml",
+          "source": "requirements.lock",
+          "version": "6.0.2"
+        }
+      ],
+      "env": {
+        "APP_ENV": {
+          "display": "development",
+          "hash": null,
+          "key": "APP_ENV",
+          "present": true,
+          "sensitive": false
+        },
+        "DATABASE_URL": {
+          "display": "<redacted>",
+          "hash": "9788655107800a5b",
+          "key": "DATABASE_URL",
+          "present": true,
+          "sensitive": true
+        },
+        "FEATURE_FLAG_NEW_UI": {
+          "display": "true",
+          "hash": null,
+          "key": "FEATURE_FLAG_NEW_UI",
+          "present": true,
+          "sensitive": false
+        },
+        "REDIS_URL": {
+          "display": "<redacted>",
+          "hash": "efb43d30782a0a6a",
+          "key": "REDIS_URL",
+          "present": true,
+          "sensitive": true
+        },
+        "SECRET_KEY": {
+          "display": "<redacted>",
+          "hash": "aeefca310f1f9687",
+          "key": "SECRET_KEY",
+          "present": true,
+          "sensitive": true
+        }
+      },
+      "locale": {
+        "encoding": "UTF-8",
+        "language": "en_US",
+        "timezone": "UTC"
+      },
+      "name": "local",
+      "ports": [
+        5432,
+        8000
+      ],
+      "runtimes": {
+        "runtimes": {
+          "node": "20.11.1",
+          "os": "ubuntu-24.04",
+          "python": "3.12.5"
+        }
+      },
+      "source": "examples\\snapshots\\local.yml",
+      "volumes": [
+        {
+          "source": "./data",
+          "target": "/app/data"
+        }
+      ]
+    },
+    {
+      "dependencies": [
+        {
+          "name": "pydantic",
+          "source": "requirements.lock",
+          "version": "2.8.2"
+        },
+        {
+          "name": "pyyaml",
+          "source": "requirements.lock",
+          "version": "6.0.2"
+        }
+      ],
+      "env": {
+        "APP_ENV": {
+          "display": "test",
+          "hash": null,
+          "key": "APP_ENV",
+          "present": true,
+          "sensitive": false
+        },
+        "DATABASE_URL": {
+          "display": "<redacted>",
+          "hash": "a0d6b47ccfdb3d69",
+          "key": "DATABASE_URL",
+          "present": true,
+          "sensitive": true
+        },
+        "FEATURE_FLAG_NEW_UI": {
+          "display": "true",
+          "hash": null,
+          "key": "FEATURE_FLAG_NEW_UI",
+          "present": true,
+          "sensitive": false
+        },
+        "SECRET_KEY": {
+          "display": "<redacted>",
+          "hash": "a611a47919fdcf6c",
+          "key": "SECRET_KEY",
+          "present": true,
+          "sensitive": true
+        }
+      },
+      "locale": {
+        "encoding": "UTF-8",
+        "language": "en_US",
+        "timezone": "UTC"
+      },
+      "name": "ci",
+      "ports": [
+        8000
+      ],
+      "runtimes": {
+        "runtimes": {
+          "node": "20.10.0",
+          "os": "ubuntu-24.04",
+          "python": "3.12.5"
+        }
+      },
+      "source": "examples\\snapshots\\ci.yml",
+      "volumes": []
+    },
+    {
+      "dependencies": [
+        {
+          "name": "pydantic",
+          "source": "requirements.lock",
+          "version": "2.8.2"
+        },
+        {
+          "name": "pyyaml",
+          "source": "requirements.lock",
+          "version": "6.0.2"
+        }
+      ],
+      "env": {
+        "APP_ENV": {
+          "display": "production",
+          "hash": null,
+          "key": "APP_ENV",
+          "present": true,
+          "sensitive": false
+        },
+        "DATABASE_URL": {
+          "display": "<redacted>",
+          "hash": "83cdcf0249a5bb0b",
+          "key": "DATABASE_URL",
+          "present": true,
+          "sensitive": true
+        },
+        "KUBERNETES_SERVICE_HOST": {
+          "display": "10.96.0.1",
+          "hash": null,
+          "key": "KUBERNETES_SERVICE_HOST",
+          "present": true,
+          "sensitive": false
+        },
+        "REDIS_URL": {
+          "display": "<redacted>",
+          "hash": "51ef824daa19b39f",
+          "key": "REDIS_URL",
+          "present": true,
+          "sensitive": true
+        },
+        "SECRET_KEY": {
+          "display": "<redacted>",
+          "hash": "37d605f242fe521a",
+          "key": "SECRET_KEY",
+          "present": true,
+          "sensitive": true
+        }
+      },
+      "locale": {
+        "encoding": "ISO-8859-1",
+        "language": "en_US",
+        "timezone": "America/Los_Angeles"
+      },
+      "name": "prod",
+      "ports": [
+        8443
+      ],
+      "runtimes": {
+        "runtimes": {
+          "node": "20.11.1",
+          "os": "ubuntu-24.04",
+          "python": "3.11.9"
+        }
+      },
+      "source": "examples\\snapshots\\prod.yml",
+      "volumes": [
+        {
+          "source": "/var/lib/envseismograph",
+          "target": "/app/data"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "by_severity": {
+      "critical": 2,
+      "high": 8,
+      "low": 0,
+      "medium": 2
+    },
+    "environments": [
+      "local",
+      "ci",
+      "prod"
+    ],
+    "gate_failed": false,
+    "total_findings": 12
+  }
+}

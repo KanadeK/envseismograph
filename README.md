@@ -26,6 +26,18 @@ The bundled example snapshots contain 12 intentional differences. A drift gate c
 envseismograph compare examples/snapshots/local.yml examples/snapshots/prod.yml --gate high
 ```
 
+## CLI Reference
+
+```bash
+envseismograph compare SNAPSHOT.yml SNAPSHOT.yml [SNAPSHOT.yml ...]
+  --format table|json|html
+  --output report.html
+  --gate low|medium|high|critical
+  --save-baseline .envseismograph/baseline.json
+```
+
+`--gate` exits with code `2` when any finding meets or exceeds the selected severity.
+
 ## Privacy Boundary
 
 Secret-looking keys such as `SECRET_KEY`, `TOKEN`, `PASSWORD`, `DATABASE_URL`, and `REDIS_URL` are never printed with raw values. EnvSeismograph stores only whether the key exists plus a SHA-256 hash prefix for equality checks.
@@ -83,6 +95,10 @@ envseismograph compare examples/snapshots/local.yml examples/snapshots/ci.yml ex
 
 The JSON output includes `summary.total_findings: 12` for the bundled sample and never includes raw secret values.
 
+## Sample Data
+
+`examples/snapshots/` contains synthetic `local`, `ci`, and `prod` snapshots. The data is licensed with the repository and is safe to run offline in tests, demos, and CI.
+
 ## Testing
 
 ```bash
@@ -98,6 +114,18 @@ python -m build
 - Add SARIF export for CI annotations.
 - Add richer dependency lock parsers.
 
+## Competitor Difference
+
+Adjacent tools usually focus on manifest conversion, generic diffs, infrastructure drift, or settings compliance. EnvSeismograph narrows the MVP to explainable runtime-failure risk across local, CI, Docker Compose-style, and Kubernetes-style snapshots while keeping secret-safe output and deterministic CI gates.
+
+## FAQ
+
+**Does EnvSeismograph send data anywhere?** No. The v0.1.0 CLI reads local files and writes local reports only.
+
+**Can I compare more than four snapshots?** Not in v0.1.0. The limit keeps reports readable and gate behavior predictable.
+
+**Why compare hashes for secrets?** Hashes reveal equality or drift without printing raw secret values.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
@@ -105,4 +133,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CODE_OF
 ## License
 
 MIT.
-

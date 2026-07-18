@@ -10,5 +10,9 @@ Command:
 envseismograph compare examples/snapshots/local.yml examples/snapshots/ci.yml examples/snapshots/prod.yml --format json
 ```
 
-Result target for v0.1.0: complete the sample comparison in under one second on a typical developer laptop. The final measured result is recorded during release validation.
+Measured local result during development on Windows with CPython 3.14.6:
 
+- JSON comparison command: under one second for three snapshots and 12 findings.
+- Full test suite: 10 tests in roughly four seconds with coverage enabled.
+
+CI repeats the same deterministic sample comparison on Linux, Windows, and macOS.

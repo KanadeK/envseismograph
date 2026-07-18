@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EnvSeismograph Report</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f7f8fa;
+        color: #17202a;
+      }
+      body { margin: 0; }
+      main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0; }
+      .summary { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px; margin: 24px 0; }
+      .metric { border: 1px solid #d8dee8; border-radius: 8px; padding: 14px; background: #ffffff; }
+      .metric b { display: block; font-size: 28px; }
+      .quake { display: grid; gap: 10px; margin-top: 20px; }
+      .finding { display: grid; grid-template-columns: 96px 150px 1fr; gap: 12px; align-items: start; border-left: 8px solid #64748b; background: #ffffff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgb(15 23 42 / 8%); }
+      .critical { border-color: #b91c1c; }
+      .high { border-color: #ea580c; }
+      .medium { border-color: #ca8a04; }
+      .low { border-color: #2563eb; }
+      code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; color: #334155; }
+      .badge { text-transform: uppercase; font-size: 12px; font-weight: 700; }
+      @media (max-width: 760px) {
+        .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .finding { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>EnvSeismograph Report</h1>
+      <p>local vs ci vs prod · 12 findings</p>
+      <section class="summary" aria-label="Summary">
+        <div class="metric"><span>Total</span><b>12</b></div>
+        
+        <div class="metric"><span>low</span><b>0</b></div>
+        
+        <div class="metric"><span>medium</span><b>2</b></div>
+        
+        <div class="metric"><span>high</span><b>8</b></div>
+        
+        <div class="metric"><span>critical</span><b>2</b></div>
+        
+      </section>
+      <section class="quake" aria-label="Drift findings">
+        
+        <article class="finding critical">
+          <div class="badge">critical</div>
+          <div><strong>runtime</strong><br><code>node</code></div>
+          <div>
+            <div>node runtime versions differ; this can change dependency resolution or ABI behavior.</div>
+            <pre>{&#39;local&#39;: &#39;20.11.1&#39;, &#39;ci&#39;: &#39;20.10.0&#39;, &#39;prod&#39;: &#39;20.11.1&#39;}</pre>
+          </div>
+        </article>
+        
+        <article class="finding critical">
+          <div class="badge">critical</div>
+          <div><strong>runtime</strong><br><code>python</code></div>
+          <div>
+            <div>python runtime versions differ; this can change dependency resolution or ABI behavior.</div>
+            <pre>{&#39;local&#39;: &#39;3.12.5&#39;, &#39;ci&#39;: &#39;3.12.5&#39;, &#39;prod&#39;: &#39;3.11.9&#39;}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>environment</strong><br><code>DATABASE_URL</code></div>
+          <div>
+            <div>DATABASE_URL differs across snapshots. Sensitive values are compared by hash only.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;9788655107800a5b&#39;}, &#39;ci&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;a0d6b47ccfdb3d69&#39;}, &#39;prod&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;83cdcf0249a5bb0b&#39;}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>environment</strong><br><code>FEATURE_FLAG_NEW_UI</code></div>
+          <div>
+            <div>FEATURE_FLAG_NEW_UI is missing in prod; startup or integration checks may fail.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: True, &#39;sensitive&#39;: False}, &#39;ci&#39;: {&#39;present&#39;: True, &#39;sensitive&#39;: False}, &#39;prod&#39;: {&#39;present&#39;: False, &#39;sensitive&#39;: None}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>environment</strong><br><code>KUBERNETES_SERVICE_HOST</code></div>
+          <div>
+            <div>KUBERNETES_SERVICE_HOST is missing in local, ci; startup or integration checks may fail.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: False, &#39;sensitive&#39;: None}, &#39;ci&#39;: {&#39;present&#39;: False, &#39;sensitive&#39;: None}, &#39;prod&#39;: {&#39;present&#39;: True, &#39;sensitive&#39;: False}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>environment</strong><br><code>REDIS_URL</code></div>
+          <div>
+            <div>REDIS_URL is missing in ci; startup or integration checks may fail.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: True, &#39;sensitive&#39;: True}, &#39;ci&#39;: {&#39;present&#39;: False, &#39;sensitive&#39;: None}, &#39;prod&#39;: {&#39;present&#39;: True, &#39;sensitive&#39;: True}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>environment</strong><br><code>SECRET_KEY</code></div>
+          <div>
+            <div>SECRET_KEY differs across snapshots. Sensitive values are compared by hash only.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;aeefca310f1f9687&#39;}, &#39;ci&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;a611a47919fdcf6c&#39;}, &#39;prod&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;&lt;redacted&gt;&#39;, &#39;hash&#39;: &#39;37d605f242fe521a&#39;}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>filesystem</strong><br><code>/app/data</code></div>
+          <div>
+            <div>Volume target /app/data is mounted differently; path drift can hide data or permissions issues.</div>
+            <pre>{&#39;local&#39;: {&#39;source&#39;: &#39;./data&#39;, &#39;target&#39;: &#39;/app/data&#39;}, &#39;ci&#39;: None, &#39;prod&#39;: {&#39;source&#39;: &#39;/var/lib/envseismograph&#39;, &#39;target&#39;: &#39;/app/data&#39;}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>locale</strong><br><code>timezone</code></div>
+          <div>
+            <div>Locale timezone differs; parsing, timestamps, or text handling may change.</div>
+            <pre>{&#39;local&#39;: &#39;UTC&#39;, &#39;ci&#39;: &#39;UTC&#39;, &#39;prod&#39;: &#39;America/Los_Angeles&#39;}</pre>
+          </div>
+        </article>
+        
+        <article class="finding high">
+          <div class="badge">high</div>
+          <div><strong>network</strong><br><code>ports</code></div>
+          <div>
+            <div>Published ports differ; health checks, firewalls, or service discovery may target the wrong port.</div>
+            <pre>{&#39;local&#39;: [5432, 8000], &#39;ci&#39;: [8000], &#39;prod&#39;: [8443]}</pre>
+          </div>
+        </article>
+        
+        <article class="finding medium">
+          <div class="badge">medium</div>
+          <div><strong>environment</strong><br><code>APP_ENV</code></div>
+          <div>
+            <div>APP_ENV has different non-secret values across snapshots.</div>
+            <pre>{&#39;local&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;development&#39;, &#39;hash&#39;: None}, &#39;ci&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;test&#39;, &#39;hash&#39;: None}, &#39;prod&#39;: {&#39;present&#39;: True, &#39;display&#39;: &#39;production&#39;, &#39;hash&#39;: None}}</pre>
+          </div>
+        </article>
+        
+        <article class="finding medium">
+          <div class="badge">medium</div>
+          <div><strong>locale</strong><br><code>encoding</code></div>
+          <div>
+            <div>Locale encoding differs; parsing, timestamps, or text handling may change.</div>
+            <pre>{&#39;local&#39;: &#39;UTF-8&#39;, &#39;ci&#39;: &#39;UTF-8&#39;, &#39;prod&#39;: &#39;ISO-8859-1&#39;}</pre>
+          </div>
+        </article>
+        
+      </section>
+    </main>
+  </body>
+</html>

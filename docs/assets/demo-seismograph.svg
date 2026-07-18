@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="EnvSeismograph sample report with 12 findings">
+  <style>
+    .title { font: 700 38px system-ui, sans-serif; fill: #17202a; }
+    .sub { font: 500 18px system-ui, sans-serif; fill: #475569; }
+    .label { font: 700 17px system-ui, sans-serif; fill: #1f2937; text-transform: uppercase; }
+    .count { font: 700 20px system-ui, sans-serif; fill: #17202a; }
+    .panel { fill: #ffffff; stroke: #d8dee8; }
+  </style>
+  <rect width="960" height="420" fill="#f7f8fa"/>
+  <rect x="28" y="28" width="904" height="364" rx="8" class="panel"/>
+  <text x="64" y="82" class="title">EnvSeismograph sample drift report</text>
+  <text x="64" y="114" class="sub">local vs ci vs prod · 12 deterministic findings · secret-safe output</text>
+  <text x="64" y="164" class="label">critical</text><rect x="170" y="140" width="116" height="34" rx="6" fill="#b91c1c"/><text x="306" y="164" class="count">2</text><text x="64" y="218" class="label">high</text><rect x="170" y="194" width="464" height="34" rx="6" fill="#ea580c"/><text x="654" y="218" class="count">8</text><text x="64" y="272" class="label">medium</text><rect x="170" y="248" width="116" height="34" rx="6" fill="#ca8a04"/><text x="306" y="272" class="count">2</text><text x="64" y="326" class="label">low</text><rect x="170" y="302" width="10" height="34" rx="6" fill="#2563eb"/><text x="200" y="326" class="count">0</text>
+</svg>
