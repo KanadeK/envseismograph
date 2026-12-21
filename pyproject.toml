@@ -8,14 +8,13 @@ version = "0.1.0"
 description = "Compare local, CI, Docker Compose, and Kubernetes environment drift and explain likely runtime failures."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 authors = [{ name = "KanadeK" }]
 keywords = ["devops", "environment", "configuration", "drift", "cli"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3.12",
   "Topic :: Software Development :: Quality Assurance",
   "Topic :: System :: Systems Administration",

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/envseismograph/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/envseismograph/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/envseismograph)](https://github.com/KanadeK/envseismograph/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 EnvSeismograph compares local, CI, Docker Compose, and Kubernetes environment snapshots, then explains which drift is most likely to break runtime behavior.
 
@@ -132,4 +132,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CODE_OF
 
 ## License
 
-MIT.
+MITNC-1.0.
